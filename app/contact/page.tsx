@@ -95,7 +95,7 @@ export default function ContactPage() {
                     rel="noreferrer"
                     className="text-white hover:text-[#d4af37] transition font-medium text-sm"
                   >
-                    +91 9995974794 (Direct WhatsApp Chat)
+                    +91 9995974794
                   </a>
                 </div>
               </div>

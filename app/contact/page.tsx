@@ -62,7 +62,7 @@ export default function ContactPage() {
             <div>
               <h2 className="text-2xl font-bold text-white mb-3">Customer Support</h2>
               <p className="text-emerald-100/70 text-sm leading-relaxed">
-                We take pride in our prompt response. Inquiries are routed directly to our specialist team at <strong className="text-[#d4af37]">abhinavkp1907@gmail.com</strong>.
+                We take pride in our prompt response. Inquiries are routed directly to our specialist team at <strong className="text-[#d4af37]">manbrostore@gmail.com</strong>.
               </p>
             </div>
 
@@ -75,8 +75,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="text-xs text-emerald-100/60 uppercase font-bold tracking-wider">Direct Email</div>
-                  <a href="mailto:abhinavkp1907@gmail.com" className="text-white hover:text-[#d4af37] transition font-medium text-sm">
-                    abhinavkp1907@gmail.com
+                  <a href="mailto:manbrostore@gmail.com" className="text-white hover:text-[#d4af37] transition font-medium text-sm">
+                    manbrostore@gmail.com
                   </a>
                 </div>
               </div>
@@ -90,12 +90,12 @@ export default function ContactPage() {
                 <div>
                   <div className="text-xs text-emerald-100/60 uppercase font-bold tracking-wider">WhatsApp Concierge</div>
                   <a
-                    href="https://wa.me/919999999999?text=Hello%20MANBRO%20Support"
+                    href="https://wa.me/919995974794?text=Hello%20MANBRO%20Support"
                     target="_blank"
                     rel="noreferrer"
                     className="text-white hover:text-[#d4af37] transition font-medium text-sm"
                   >
-                    +91 (Direct WhatsApp Chat)
+                    +91 9995974794 (Direct WhatsApp Chat)
                   </a>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-white">Inquiry Delivered</h3>
                 <p className="text-emerald-100/80 text-sm max-w-md mx-auto">
-                  Thank you for contacting MANBRO. Your message has been sent to our concierge team at <strong className="text-[#d4af37]">abhinavkp1907@gmail.com</strong>. We will follow up shortly.
+                  Thank you for contacting MANBRO. Your message has been sent to our concierge team at <strong className="text-[#d4af37]">manbrostore@gmail.com</strong>. We will follow up shortly.
                 </p>
                 <div className="pt-2">
                   <button
@@ -204,11 +204,10 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest transition shadow-lg shadow-[#d4af37]/20 ${
-                    isSending
+                  className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest transition shadow-lg shadow-[#d4af37]/20 ${isSending
                       ? "bg-[#284234] text-neutral-400 cursor-not-allowed"
                       : "bg-[#d4af37] text-black hover:bg-[#c29e2e] cursor-pointer"
-                  }`}
+                    }`}
                 >
                   {isSending ? (
                     <>

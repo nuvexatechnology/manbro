@@ -70,7 +70,7 @@ export async function generateOrderInvoicePdf(order: Order, download: boolean = 
   doc.setFont("helvetica", "normal");
   doc.setTextColor(200, 215, 205);
   doc.text("LUXURY & BESPOKE APPAREL", 14, 25);
-  doc.text("GSTIN: 29ABCDE1234F1Z5 • support@manbro.com", 14, 32);
+  doc.text("GSTIN: 29ABCDE1234F1Z5 • manbrostore@gmail.com", 14, 32);
 
   // Invoice Title on Right
   doc.setFont("helvetica", "bold");

@@ -21,8 +21,8 @@ export async function sendContactEmailAction(formData: ContactFormData) {
 
   const { name, email, subject, message } = parsed.data;
 
-  // The receiver is always the configured admin email (abhinavkp1907@gmail.com)
-  const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL || "abhinavkp1907@gmail.com";
+  // The receiver is always the configured admin email (manbrostore@gmail.com)
+  const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL || "manbrostore@gmail.com";
   
   // SMTP credentials for delivery
   const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";

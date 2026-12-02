@@ -11,7 +11,7 @@ import { SiteAnnouncementSettings, DEFAULT_ANNOUNCEMENT_SETTINGS } from "@/types
 export function Header() {
   const pathname = usePathname();
   const { toggleCart, totalItems } = useCart();
-  const { user, openLoginModal, openRegisterModal, logout } = useUserAuth();
+  const { user, openLoginModal, logout } = useUserAuth();
   
   const [announcements, setAnnouncements] = useState<SiteAnnouncementSettings>(DEFAULT_ANNOUNCEMENT_SETTINGS);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -101,7 +101,7 @@ export function Header() {
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
-                    <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 6.33 7 5.5 7z" />
+                    <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" />
                   </svg>
                   <span className="font-bold text-white uppercase text-[11px] sm:text-xs">
                     {announcements.offerText}{" "}
@@ -139,21 +139,19 @@ export function Header() {
                 </div>
               ) : (
                 <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-                  <button
-                    type="button"
-                    onClick={() => openLoginModal()}
-                    className="text-white hover:text-[#d4af37] transition cursor-pointer"
+                  <Link
+                    href="/login"
+                    className="text-white hover:text-[#d4af37] transition"
                   >
                     SIGN IN
-                  </button>
+                  </Link>
                   <span className="text-neutral-500">/</span>
-                  <button
-                    type="button"
-                    onClick={() => openRegisterModal()}
-                    className="text-[#d4af37] hover:underline transition cursor-pointer"
+                  <Link
+                    href="/register"
+                    className="text-[#d4af37] hover:underline transition"
                   >
                     REGISTER
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -409,26 +407,20 @@ export function Header() {
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    openLoginModal();
-                  }}
-                  className="py-2 px-3 bg-[#11301F] border border-[#284234] rounded-lg text-xs font-bold text-white text-center hover:border-[#d4af37] cursor-pointer"
+                <Link
+                  href="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-2 px-3 bg-[#11301F] border border-[#284234] rounded-lg text-xs font-bold text-white text-center hover:border-[#d4af37]"
                 >
                   Sign In
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    openRegisterModal();
-                  }}
-                  className="py-2 px-3 bg-[#d4af37] text-black rounded-lg text-xs font-black text-center hover:bg-[#c29e2e] cursor-pointer"
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-2 px-3 bg-[#d4af37] text-black rounded-lg text-xs font-black text-center hover:bg-[#c29e2e]"
                 >
                   Register
-                </button>
+                </Link>
               </div>
             )}
           </div>

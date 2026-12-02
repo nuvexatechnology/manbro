@@ -10,10 +10,9 @@ import { useShippingSettings } from "@/lib/hooks/useShippingSettings";
 
 export function CartDrawer() {
   const { cart, isCartOpen, closeCart, removeFromCart, updateQuantity, subtotal, totalItems } = useCart();
+  const { shippingSettings } = useShippingSettings();
 
   if (!isCartOpen) return null;
-
-  const { shippingSettings } = useShippingSettings();
   const freeThreshold = shippingSettings.isFreeShippingEnabled ? shippingSettings.freeShippingThreshold : Infinity;
   const progressToFreeShipping = freeThreshold === Infinity ? 0 : Math.min(100, (subtotal / freeThreshold) * 100);
   const remainingForFreeShipping = freeThreshold === Infinity ? 0 : Math.max(0, freeThreshold - subtotal);
@@ -31,10 +30,10 @@ export function CartDrawer() {
         onClick={closeCart}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#091D12] text-neutral-100 shadow-2xl border-l border-[#284234] flex flex-col">
+      <div className="fixed inset-y-0 right-0 w-full sm:w-auto max-w-full flex justify-end sm:pl-10">
+        <div className="w-full sm:w-screen max-w-md bg-[#091D12] text-neutral-100 shadow-2xl border-l border-[#284234] flex flex-col h-full">
           {/* Header */}
-          <div className="px-6 py-5 border-b border-[#284234] bg-[#11301F] flex items-center justify-between">
+          <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#284234] bg-[#11301F] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-black tracking-tight text-white">MANBRO Bag</h2>
               <span className="bg-[#d4af37] text-black text-xs px-2.5 py-0.5 rounded-full font-black">
@@ -54,7 +53,7 @@ export function CartDrawer() {
 
           {/* Free Shipping Progress */}
           {shippingSettings.isFreeShippingEnabled && (
-            <div className="px-6 py-3 bg-[#11301F] border-b border-[#284234]">
+            <div className="px-4 sm:px-6 py-3 bg-[#11301F] border-b border-[#284234]">
               <div className="flex justify-between text-xs text-neutral-300 mb-1.5 font-medium">
                 {remainingForFreeShipping > 0 ? (
                   <span>
@@ -76,7 +75,7 @@ export function CartDrawer() {
           )}
 
           {/* Cart Items List */}
-          <div className="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[#284234]">
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 divide-y divide-[#284234]">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-[#11301F] border border-[#284234] flex items-center justify-center mb-4 text-[#d4af37]">
@@ -107,7 +106,7 @@ export function CartDrawer() {
                   </div>
 
                   {/* Info */}
-                  <div className="flex-1 flex flex-col justify-between">
+                  <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between items-start gap-2">
                         <h3 title={item.product.name} className="text-sm font-medium text-white line-clamp-1">
@@ -175,7 +174,7 @@ export function CartDrawer() {
 
           {/* Footer & Checkout CTA */}
           {cart.length > 0 && (
-            <div className="p-6 bg-[#11301F] border-t border-[#284234] space-y-4">
+            <div className="p-4 sm:p-6 bg-[#11301F] border-t border-[#284234] space-y-4">
               <div className="space-y-1.5 text-sm">
                 <div className="flex justify-between text-neutral-300">
                   <span>Subtotal</span>

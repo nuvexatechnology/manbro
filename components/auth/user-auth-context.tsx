@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export interface User {
   id: string;
@@ -29,6 +29,7 @@ const UserAuthContext = createContext<UserAuthContextType | undefined>(undefined
 
 export function UserAuthProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -63,14 +64,22 @@ export function UserAuthProvider({ children }: { children: React.ReactNode }) {
   }, [refreshSession]);
 
   const openLoginModal = useCallback(() => {
-    setAuthModalMode("login");
-    setIsAuthModalOpen(true);
-  }, []);
+    setIsAuthModalOpen(false);
+    const redirect =
+      pathname && !["/login", "/register"].includes(pathname)
+        ? `?redirect=${encodeURIComponent(pathname)}`
+        : "";
+    router.push(`/login${redirect}`);
+  }, [pathname, router]);
 
   const openRegisterModal = useCallback(() => {
-    setAuthModalMode("register");
-    setIsAuthModalOpen(true);
-  }, []);
+    setIsAuthModalOpen(false);
+    const redirect =
+      pathname && !["/login", "/register"].includes(pathname)
+        ? `?redirect=${encodeURIComponent(pathname)}`
+        : "";
+    router.push(`/register${redirect}`);
+  }, [pathname, router]);
 
   const closeAuthModal = useCallback(() => {
     setIsAuthModalOpen(false);

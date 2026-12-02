@@ -76,26 +76,25 @@ export default async function HomePage() {
         </div>
 
         {/* Mobile View (< md): High-impact, fully readable, and thumb-friendly */}
-        <div className="md:hidden relative w-full overflow-hidden flex flex-col justify-end min-h-[480px] xs:min-h-[520px] px-5 sm:px-8 py-10">
-          {/* Couple Background Image positioned for portrait mobile screens */}
-          <div className="absolute inset-0 pointer-events-none select-none z-0">
-            <div className="absolute -right-6 -top-2 w-[125%] h-[85%] opacity-55">
+        <div className="md:hidden relative w-full overflow-hidden flex flex-col bg-[#091D12]">
+          {/* Couple Image positioned so both woman and man are clearly visible */}
+          <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden pointer-events-none select-none">
+            <div className="relative -left-[10%] w-[112%] h-full">
               <Image
                 src="/images/hero-couple-exact.png"
                 alt="MANBRO Streetwear Couple"
                 fill
                 priority
-                className="object-contain object-right-top"
+                className="object-cover object-top"
                 sizes="100vw"
               />
             </div>
-            {/* Dark green gradient scrims for 100% text contrast and legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#091D12] via-[#091D12]/80 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#091D12] via-[#091D12]/70 to-transparent" />
+            {/* Smooth bottom fade into the text area without obscuring either model */}
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#091D12] via-[#091D12]/60 to-transparent" />
           </div>
 
           {/* Mobile Content */}
-          <div className="relative z-10 space-y-4 max-w-sm pt-28">
+          <div className="relative z-10 -mt-10 space-y-4 max-w-sm px-5 sm:px-8 pb-10">
             <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#d4af37]">
               NEW COLLECTION
             </span>

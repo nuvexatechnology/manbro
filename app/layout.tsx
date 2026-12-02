@@ -65,6 +65,10 @@ export const metadata: Metadata = {
     },
   },
   icons: {
+    icon: [
+      { url: "/icon", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico" },
+    ],
     apple: [
       { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
